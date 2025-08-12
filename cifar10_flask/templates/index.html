@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Classification CIFAR-10</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin: 50px; }
+        input { margin: 10px; }
+        img { max-width: 300px; margin: 20px; }
+        .result { font-size: 1.5em; color: #333; }
+    </style>
+</head>
+<body>
+    <h1>Classification d'Images CIFAR-10</h1>
+    <form method="post" enctype="multipart/form-data">
+        <label for="file">Choisir une image :</label>
+        <input type="file" name="file" accept="image/*" required>
+        <br>
+        <button type="submit">Prédire</button>
+    </form>
+
+    {% if image_path %}
+        <h2>Image Uploadée :</h2>
+        <img src="{{ image_path }}" alt="Image">
+        <div class="result">
+            <p>Classe Prédite : <strong>{{ prediction }}</strong></p>
+        </div>
+    {% endif %}
+</body>
+</html>

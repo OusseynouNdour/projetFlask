@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Classification Iris avec KNN</title>
+    <style>
+        body { font-family: Arial; margin: 50px; background: #f8f8f8; }
+        form { background: #fff; padding: 20px; border-radius: 10px; width: 300px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        label { display: block; margin-top: 10px; }
+        input[type="number"] { width: 100%; padding: 5px; }
+        input[type="submit"] { margin-top: 15px; padding: 10px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h2>🌸 Prédire une fleur Iris</h2>
+
+    <form method="POST" action="/predict">
+        <label>Longueur Sépale :</label>
+        <input type="number" name="sepal_length" step="any" required>
+
+        <label>Largeur Sépale :</label>
+        <input type="number" name="sepal_width" step="any" required>
+
+        <label>Longueur Pétale :</label>
+        <input type="number" name="petal_length" step="any" required>
+
+        <label>Largeur Pétale :</label>
+        <input type="number" name="petal_width" step="any" required>
+
+        <p><strong>Choisir la distance :</strong></p>
+        <label><input type="radio" name="metric" value="euclidean" checked> Euclidean</label>
+        <label><input type="radio" name="metric" value="manhattan"> Manhattan</label>
+        <label><input type="radio" name="metric" value="chebyshev"> Chebyshev</label>
+
+        <input type="submit" value="Prédire">
+    </form>
+
+    {% if result %}
+        <h3>Résultat : {{ result }} (distance : {{ metric }})</h3>
+    {% endif %}
+
+</body>
+</html>
